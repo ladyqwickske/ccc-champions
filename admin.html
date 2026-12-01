@@ -1047,6 +1047,12 @@
         <div class="rt-head"><h4>Resource tracking</h4><span class="rt-sum" id="orcResourcesSum"></span></div>
         <p class="rt-intro">Who sent what in Clan Capital → History, read once a day after midnight (yesterday's donations; today's are never recorded). Changes here apply at the PC's next sync; ↺ goes back to the clan's own settings on the PC.</p>
         <div id="orcResources"></div>
+        <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Tower registrations (chat)</h4>
+        <p class="rt-intro">On the towers day (the day of the chosen event type in the clan's calendar) the PC reads the clan's tower channel from the day's date marker on: every member who posted a Vault of the Ancients location gets 1 in that event (a name posted right after the Vault: that member). Both set: on. ↺ goes back to the PC's orchestrator.json.</p>
+        <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+          <thead><tr><th style="text-align:left;padding:6px 8px;">Clan</th><th style="text-align:left;padding:6px 8px;" title="The channel's name exactly as in the game's list of chats">Chat channel</th><th style="text-align:left;padding:6px 8px;" title="The event type in this clan's calendar whose event of the day gets the registrations">Event type</th><th style="text-align:left;padding:6px 8px;">Last read</th></tr></thead>
+          <tbody id="orcTowers"></tbody>
+        </table></div>
         <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Stay Alive accounts</h4>
         <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
           <thead><tr><th style="text-align:left;padding:6px 8px;">Account</th><th style="padding:6px 8px;">On</th><th style="padding:6px 8px;" title="Open the gifts at each login (claim all / open one by one). Off: the Gifts tabs aren't touched.">Gifts</th><th style="padding:6px 8px;" title="Check the Peace Shield at each login, and set one up again when none is active. Off: the shield isn't looked at.">Shield</th><th style="text-align:left;padding:6px 8px;" title="Who gets this account's e-mails (login OK / failed, Peace Shield). Empty: the main address.">E-mails to</th><th style="text-align:left;padding:6px 8px;">Last login</th><th style="text-align:left;padding:6px 8px;">Next login</th></tr></thead>
@@ -2776,6 +2782,28 @@
           render();
         }));
         const fileOf = (name) => ((st.clans || []).find(c => c.name === name) || {}).file || {};
+        // Tower registrations: the chat channel and the event type per clan (event types sent by the PC)
+        const waiting = ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>';
+        $('orcTowers').innerHTML = (st.clans || []).length ? st.clans.map(c => {
+          const over = (sets.clans || {})[c.name] || {}, file = c.file || {};
+          const val = (f) => f in over ? String(over[f] || '') : String(file[f] || '');
+          const ch = val('tower_channel'), et = val('tower_event_type');
+          const mark = (f, v) => f in over ? (String(c[f] || '') === v ? '' : waiting) + resetBtn('clan', c.name, f) : '';
+          const types = (c.eventTypes || []).map(t => t.name);
+          const known = c.eventTypes !== undefined;
+          const opts = ['<option value="">' + (types.length ? 'Choose…' : (known ? 'No event types read yet' : 'Update the PC\'s chesttracker')) + '</option>']
+            .concat((et && !types.includes(et) ? [et] : []).concat(types).map(n => '<option value="' + attr(n) + '"' + (n === et ? ' selected' : '') + '>' + esc(n) + '</option>'));
+          const last = c.towersLast || null;
+          return '<tr><td style="' + cell + 'font-weight:600;">' + esc(c.name) + '</td>' +
+            '<td style="' + cell + 'white-space:nowrap;"><input type="text" placeholder="e.g. cCc Tower K1059" value="' + attr(ch) + '" data-orc-tower="tower_channel" data-name="' + attr(c.name) + '" style="width:200px;padding:4px 6px;font-size:12px;"' + (known ? '' : ' disabled') + '>' + mark('tower_channel', ch) + '</td>' +
+            '<td style="' + cell + 'white-space:nowrap;"><select data-orc-tower="tower_event_type" data-name="' + attr(c.name) + '" style="width:auto;min-width:160px;margin:0;padding:4px 6px;font-size:12px;"' + (known ? '' : ' disabled') + '>' + opts.join('') + '</select>' + mark('tower_event_type', et) + '</td>' +
+            '<td style="' + cell + 'white-space:nowrap;">' + (last ? fmt(last.at) + ' <span class="note">' + esc(last.text || '') + '</span>' : (ch && et ? '<span class="note">—</span>' : '<span class="note">off</span>')) + '</td></tr>';
+        }).join('') : '<tr><td colspan="4" style="' + cell + 'color:#999;">No clans yet.</td></tr>';
+        document.querySelectorAll('#orcTowers [data-orc-tower]').forEach(inp => inp.addEventListener('change', () => {
+          const name = inp.getAttribute('data-name'), f = inp.getAttribute('data-orc-tower');
+          const value = inp.value.trim().replace(/\s+/g, ' '), file = String(fileOf(name)[f] || '');
+          send({ set: { scope: 'clan', name: name, field: f, value: !value || value === file ? null : value } });
+        }));
         document.querySelectorAll('#orcClans [data-orc-flag]').forEach(cb => cb.addEventListener('change', () => {
           const name = cb.getAttribute('data-name'), f = cb.getAttribute('data-orc-flag');
           if (f === 'enabled' && !cb.checked && !confirm('Switch off ' + name + '? The orchestrator skips it until you switch it on again.')) { cb.checked = true; return; }
