@@ -1048,7 +1048,7 @@
         <div id="orcResources"></div>
         <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Stay Alive accounts</h4>
         <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-          <thead><tr><th style="text-align:left;padding:6px 8px;">Account</th><th style="padding:6px 8px;">On</th><th style="text-align:left;padding:6px 8px;" title="Who gets this account's e-mails (login OK / failed, Peace Shield). Empty: the main address.">E-mails to</th><th style="text-align:left;padding:6px 8px;">Last login</th><th style="text-align:left;padding:6px 8px;">Next login</th></tr></thead>
+          <thead><tr><th style="text-align:left;padding:6px 8px;">Account</th><th style="padding:6px 8px;">On</th><th style="padding:6px 8px;" title="Open the gifts at each login (claim all / open one by one). Off: the Gifts tabs aren't touched.">Gifts</th><th style="padding:6px 8px;" title="Check the Peace Shield at each login, and set one up again when none is active. Off: the shield isn't looked at.">Shield</th><th style="text-align:left;padding:6px 8px;" title="Who gets this account's e-mails (login OK / failed, Peace Shield). Empty: the main address.">E-mails to</th><th style="text-align:left;padding:6px 8px;">Last login</th><th style="text-align:left;padding:6px 8px;">Next login</th></tr></thead>
           <tbody id="orcVacation"></tbody>
         </table></div>
         <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Recent buttons</h4>
@@ -2656,16 +2656,27 @@
               ' style="width:220px;padding:4px 6px;font-size:12px;">' +
             (has ? ((v.emailTo || '') === over.email_to ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('vacation', v.name, 'email_to') : '') + '</td>';
         };
+        // What a login does: open the gifts / check the Peace Shield (on unless switched off).
+        // An orchestrator that doesn't send these yet can't use them.
+        const vacFlag = (v, over, field, key) => {
+          const known = v[key] !== undefined, has = field in over;
+          const fileValue = (v.file || {})[field] === undefined ? true : !!(v.file || {})[field];
+          const value = has ? !!over[field] : fileValue;
+          return '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="checkbox" data-orc-vac-flag data-field="' + field + '" data-name="' + attr(v.name) + '"' +
+              (value ? ' checked' : '') + (known ? '' : ' disabled title="Update the chesttracker on the PC to set this here"') + '>' +
+            (has ? (v[key] === value ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('vacation', v.name, field) : '') + '</td>';
+        };
         $('orcVacation').innerHTML = (st.vacation || []).length ? st.vacation.map(v => {
           const over = (sets.vacation || {})[v.name] || {};
           const has = 'enabled' in over, value = has ? !!over.enabled : !!(v.file || {}).enabled;
           return '<tr><td style="' + cell + 'font-weight:600;">' + esc(v.name) + '</td>' +
             '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="checkbox" data-orc-vac data-name="' + attr(v.name) + '"' + (value ? ' checked' : '') + '>' +
               (has ? (v.enabled === value ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('vacation', v.name, 'enabled') : '') + '</td>' +
+            vacFlag(v, over, 'open_gifts', 'openGifts') + vacFlag(v, over, 'check_shield', 'checkShield') +
             mailCell(v, over) +
             '<td style="' + cell + 'white-space:nowrap;">' + fmt(v.lastLogin) + '</td>' +
             '<td style="' + cell + 'white-space:nowrap;">' + (v.enabled ? fmt(v.nextLogin) : '<span class="note">off</span>') + '</td></tr>';
-        }).join('') : '<tr><td colspan="5" style="' + cell + 'color:#999;">No Stay Alive accounts in orchestrator.json (vacation_accounts)' + (data.status ? '' : ' (or no sync yet)') + '.</td></tr>';
+        }).join('') : '<tr><td colspan="7" style="' + cell + 'color:#999;">No Stay Alive accounts in orchestrator.json (vacation_accounts)' + (data.status ? '' : ' (or no sync yet)') + '.</td></tr>';
         $('orcRecent').innerHTML = (data.recent || []).length ? data.recent.map(x =>
           '<div style="padding:3px 0;border-top:1px solid #333;">' + fmt(x.createdAt) + ' · <b>' + esc(x.type) + (x.clan && x.clan !== '*' ? ' ' + esc(x.clan) : x.type === 'runnow' || /^voltron-/.test(x.type) ? ' (all)' : '') + (x.event ? ' "' + esc(x.event) + '"' : '') + '</b> · ' +
             (x.doneAt ? esc(x.result || 'done') + ' (' + fmt(x.doneAt) + ')' : '<span style="color:#ffb300;">waiting for the PC</span>') + '</div>').join('') : '<span class="note">None yet. (Start isn\'t listed: it goes through the watchdog.)</span>';
@@ -2772,6 +2783,12 @@
           const name = cb.getAttribute('data-name');
           const v = (st.vacation || []).find(x => x.name === name) || {};
           setValue('vacation', name, 'enabled', cb.checked, !!(v.file || {}).enabled);
+        }));
+        document.querySelectorAll('#orcVacation [data-orc-vac-flag]').forEach(cb => cb.addEventListener('change', () => {
+          const name = cb.getAttribute('data-name'), field = cb.getAttribute('data-field');
+          const v = (st.vacation || []).find(x => x.name === name) || {};
+          const file = (v.file || {})[field];
+          setValue('vacation', name, field, cb.checked, file === undefined ? true : !!file);
         }));
         document.querySelectorAll('#orcVacation [data-orc-vac-mail]').forEach(inp => inp.addEventListener('change', () => {
           const name = inp.getAttribute('data-name');
