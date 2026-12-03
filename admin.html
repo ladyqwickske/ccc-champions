@@ -476,44 +476,6 @@
       }
       .hamburger { display: none; }
     }
-    /* 🖥️ Orchestrator → Resource tracking: one card per clan, resources as toggle chips */
-    .rt-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:22px 0 4px; text-align:left; }
-    .rt-head h4 { margin:0; color:#ffb300; font-size:16px; }
-    .rt-head .rt-sum { font-size:12px; color:#9aa0a6; }
-    .rt-intro { font-size:12px; color:#9aa0a6; text-align:left; margin:0 0 12px; line-height:1.5; }
-    .rt-list { display:flex; flex-direction:column; gap:10px; text-align:left; }
-    .rt-card { background:#1b1e23; border:1px solid #33383f; border-radius:12px; padding:12px 14px; transition:border-color .15s; }
-    .rt-card.on { border-color:#4a3f1c; box-shadow:inset 3px 0 0 #ffb300; }
-    .rt-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-    .rt-name { font-weight:600; font-size:15px; color:#f3f3f3; min-width:150px; }
-    .rt-badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; letter-spacing:.3px; white-space:nowrap; }
-    .rt-badge.on { background:rgba(102,187,106,.15); color:#81c784; }
-    .rt-badge.off { background:#2b2f35; color:#8b9198; }
-    .rt-badge.wait { background:rgba(255,179,0,.12); color:#ffca4f; }
-    .rt-meta { font-size:12px; color:#9aa0a6; white-space:nowrap; }
-    .rt-meta b { color:#d7dade; font-weight:600; }
-    .rt-meta.stale { color:#ffb74d; }
-    .rt-actions { margin-left:auto; display:flex; gap:6px; align-items:center; }
-    .rt-btn { background:#2b2f35; color:#d7dade; border:1px solid #3a3f47; border-radius:7px; padding:4px 10px; font-size:12px; cursor:pointer; font-family:inherit; }
-    .rt-btn:hover { border-color:#ffb300; color:#ffb300; }
-    .rt-btn.link { background:none; border-color:transparent; color:#ffb300; padding:4px 6px; }
-    .rt-btn.link:hover { text-decoration:underline; }
-    .rt-switch { position:relative; width:38px; height:22px; flex:none; border-radius:999px; border:none; background:#3a3f47; cursor:pointer; padding:0; transition:background .15s; }
-    .rt-switch::after { content:''; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#cfd3d8; transition:transform .15s, background .15s; }
-    .rt-switch[aria-checked="true"] { background:#ffb300; }
-    .rt-switch[aria-checked="true"]::after { transform:translateX(16px); background:#232526; }
-    .rt-switch:focus-visible, .rt-chip:focus-visible, .rt-btn:focus-visible { outline:2px solid #ffca4f; outline-offset:2px; }
-    .rt-chips { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:6px; margin-top:12px; }
-    .rt-chips.dim { opacity:.55; }
-    .rt-chip { display:flex; align-items:center; gap:8px; text-align:left; background:#22262c; border:1px solid #33383f; color:#8b9198; border-radius:8px; padding:6px 10px; font-size:13px; cursor:pointer; font-family:inherit; transition:all .12s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .rt-chip:hover { border-color:#6b5a26; color:#d7dade; }
-    .rt-chip .tick { flex:none; width:16px; height:16px; border-radius:4px; border:1.5px solid #4a5059; display:grid; place-items:center; font-size:11px; line-height:1; color:transparent; }
-    .rt-chip[aria-pressed="true"] { background:rgba(255,179,0,.1); border-color:rgba(255,179,0,.55); color:#ffe2a0; }
-    .rt-chip[aria-pressed="true"] .tick { background:#ffb300; border-color:#ffb300; color:#232526; }
-    .rt-offnote { font-size:12px; color:#8b9198; margin-top:8px; }
-    .rt-missing { margin-top:10px; padding:10px 14px; border:1px dashed #3a3f47; border-radius:12px; font-size:12px; color:#9aa0a6; text-align:left; line-height:1.6; }
-    .rt-missing b { color:#d7dade; }
-    @media (max-width: 640px) { .rt-actions { margin-left:0; width:100%; } .rt-name { min-width:0; } .rt-chips { grid-template-columns:repeat(2, minmax(0, 1fr)); } .rt-chip { font-size:12px; padding:6px 8px; gap:6px; } }
   </style>
 </head>
 <body>
@@ -682,7 +644,8 @@
         <button class="tab" data-group="clans" hidden data-tab="transfersTab" id="transfersTabBtn" onclick="AdminTab.switchTab('transfersTab', event)">🔁 Member Transfers</button>
         <button class="tab" data-group="access" hidden data-tab="accountsTab" onclick="AdminTab.switchTab('accountsTab', event)">🔐 Member Login Accounts</button>
         <button class="tab" data-group="access" hidden data-tab="superiorsTab" id="superiorsTabBtn" style="display:none" onclick="AdminTab.switchTab('superiorsTab', event)">👑 Superiors</button>
-        <button class="tab" data-group="access" hidden data-tab="orchestratorTab" id="orchestratorTabBtn" style="display:none" onclick="AdminTab.switchTab('orchestratorTab', event)">🖥️ Orchestrator</button>
+        <!-- 🖥️ Orchestrator: moved to TB Tools (2026-12); shown to whoever may use it there -->
+        <a class="tab" data-group="access" hidden id="orchestratorTabBtn" style="display:none;text-decoration:none;" href="https://tb-tools.ccc-hq.com/orchestrator.html" target="_blank" rel="noopener" title="The orchestrator's remote control is on TB Tools now">🖥️ Orchestrator ↗</a>
         <button class="tab" data-group="access" hidden data-tab="emailSettingsTab" id="emailSettingsTabBtn" style="display:none" onclick="AdminTab.switchTab('emailSettingsTab', event)">📧 E-mails</button>
     </div>
       <div id="manualChestsTab" class="tab-content">
@@ -1007,59 +970,6 @@
           <button class="btn" style="margin:4px 0 0;" onclick="EmailSettings.save('orch')">💾 Save</button> <button class="btn btn-secondary" style="margin:4px 0 0;" onclick="EmailSettings.save('orch', true)" title="Back to the default">↺ Default</button>
         </div>
         <div id="emStatus" class="status" style="display:none;"></div>
-      </div>
-      <div id="orchestratorTab" class="tab-content">
-        <h3 style="margin:0 0 6px 0;">Orchestrator</h3>
-        <div class="note" style="margin-bottom:12px;">The chesttracker PC's orchestrator, from anywhere. Buttons and settings reach it within about a minute while it runs; <b>Start</b> goes through the watchdog on the PC (within about 5 minutes). Settings here go on top of <code>orchestrator.json</code> without changing the file: ↺ puts a setting back to the file's value, ↺ All back to orchestrator.json does that for every setting. The orchestrator reads the file when it starts: after changing the file, Stop and Start it. Only you can see this tab.</div>
-        <div id="orcState" style="border:1px solid #444;border-radius:8px;padding:12px;background:#232526;text-align:left;margin-bottom:10px;">Loading…</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <button class="btn" style="margin:0;" onclick="Orchestrator.command('start')">▶️ Start</button>
-          <button class="btn btn-secondary" style="margin:0;" onclick="Orchestrator.command('pause')">⏸️ Pause</button>
-          <button class="btn btn-secondary" style="margin:0;" onclick="Orchestrator.command('resume')">⏯️ Resume</button>
-          <button class="btn btn-secondary" style="margin:0;" onclick="Orchestrator.command('stop')">⏹️ Stop</button>
-          <button class="btn btn-secondary" style="margin:0;" onclick="Orchestrator.load()">🔄 Reload</button>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <select id="orcRunNowClan" style="width:auto;min-width:180px;"><option value="*">All enabled clans</option></select>
-          <button class="btn btn-secondary" style="margin:0;" onclick="Orchestrator.command('runnow')">⚡ Run now</button>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <select id="orcVoltronKind" style="width:auto;min-width:180px;" onchange="Orchestrator.voltronUi()"><option value="voltron-all">All game data imports</option><option value="voltron-import">Tournament import</option><option value="voltron-growth">Growth import (levels, clan list)</option><option value="voltron-calendar">Calendar sync</option><option value="voltron-journal">In-game tournaments (journal)</option></select>
-          <select id="orcVoltronClan" style="width:auto;min-width:180px;" onchange="Orchestrator.voltronUi()"><option value="*">Every clan (where on)</option></select>
-          <select id="orcVoltronEventSel" style="display:none;width:auto;min-width:240px;margin:0;" title="Which in-game tournament event to import" onchange="Orchestrator.voltronUi()"></select>
-          <input type="text" id="orcVoltronEvent" placeholder="Event to import again (optional)" style="display:none;width:240px;margin:0;" title="Only this event (its name as on the Events page), also if it was imported before. Empty: the events not imported yet.">
-          <button class="btn btn-secondary" style="margin:0;" onclick="Orchestrator.command('voltron')">🛰️ Run game data import now</button>
-        </div>
-        <div id="orcJournalInfo" class="note" style="margin:-4px 0 8px;text-align:left;"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <select id="orcResourcesClan" style="width:auto;min-width:180px;"><option value="">Choose a clan…</option></select>
-          <button class="btn btn-secondary" style="margin:0;" title="Read the clan's whole Clan Capital → History list again (TODAY skipped) and replace the stored resource history with it" onclick="Orchestrator.command('resources')">📦 Re-import resource history</button>
-          <button class="btn btn-secondary" style="margin:0;" title="Read only YESTERDAY of every resource again, as the nightly run does (when it missed a night, e.g. the network was down). What it reads replaces what is stored for that day." onclick="Orchestrator.command('resources-yesterday')">🌙 Re-run yesterday</button>
-        </div>
-        <div id="orcResourcesInfo" class="note" style="margin:-4px 0 8px;text-align:left;"></div>
-        <div id="orcStatus" class="status" style="display:none;"></div>
-        <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">Clans
-          <button class="btn btn-secondary" style="margin:0 0 0 auto;padding:4px 10px;font-size:12px;" title="Every clan and Stay Alive account setting made here goes back to the orchestrator.json value" onclick="Orchestrator.resetAll()">↺ All back to orchestrator.json</button></h4>
-        <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-          <thead><tr><th style="text-align:left;padding:6px 8px;">Clan</th><th style="padding:6px 8px;">On</th><th style="padding:6px 8px;">Every (h)</th><th style="padding:6px 8px;" title="Game data tournament import">Tourn.</th><th style="padding:6px 8px;" title="Game data growth import (hero, troop, captain levels)">Growth</th><th style="padding:6px 8px;" title="Game calendar sync">Calendar</th><th style="text-align:left;padding:6px 8px;">Last run</th><th style="text-align:left;padding:6px 8px;">Next run</th></tr></thead>
-          <tbody id="orcClans"></tbody>
-        </table></div>
-        <div class="rt-head"><h4>Resource tracking</h4><span class="rt-sum" id="orcResourcesSum"></span></div>
-        <p class="rt-intro">Who sent what in Clan Capital → History, read once a day after midnight (yesterday's donations; today's are never recorded). Changes here apply at the PC's next sync; ↺ goes back to the clan's own settings on the PC.</p>
-        <div id="orcResources"></div>
-        <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Tower registrations (chat)</h4>
-        <p class="rt-intro">On the towers day (the day of the chosen event type in the clan's calendar) the PC reads the clan's tower channel from the day's date marker on: every member who posted a Vault of the Ancients location gets 1 in that event (a name posted right after the Vault: that member). Channel and event type set: on. Markers: the PC posts a START marker around noon the day before and a CHECK marker at each read, so it only scrolls back to the last one. ↺ goes back to the PC's orchestrator.json.</p>
-        <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-          <thead><tr><th style="text-align:left;padding:6px 8px;">Clan</th><th style="text-align:left;padding:6px 8px;" title="The channel's name exactly as in the game's list of chats">Chat channel</th><th style="text-align:left;padding:6px 8px;" title="The event type in this clan's calendar whose event of the day gets the registrations">Event type</th><th style="padding:6px 8px;" title="The PC posts its own markers in the channel: === TOWERS dd-mm START === around noon the day before the towers day, and a CHECK marker at every read, so each read only scrolls back to the last one. Off: nothing is posted.">Markers</th><th style="text-align:left;padding:6px 8px;">Last read</th><th style="padding:6px 8px;" title="By hand, when the timer missed it or was late">Now</th></tr></thead>
-          <tbody id="orcTowers"></tbody>
-        </table></div>
-        <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Stay Alive accounts</h4>
-        <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-          <thead><tr><th style="text-align:left;padding:6px 8px;">Account</th><th style="padding:6px 8px;">On</th><th style="padding:6px 8px;" title="Open the gifts at each login (claim all / open one by one). Off: the Gifts tabs aren't touched.">Gifts</th><th style="padding:6px 8px;" title="Check the Peace Shield at each login, and set one up again when none is active. Off: the shield isn't looked at.">Shield</th><th style="text-align:left;padding:6px 8px;" title="Who gets this account's e-mails (login OK / failed, Peace Shield). Empty: the main address.">E-mails to</th><th style="text-align:left;padding:6px 8px;">Last login</th><th style="text-align:left;padding:6px 8px;">Next login</th></tr></thead>
-          <tbody id="orcVacation"></tbody>
-        </table></div>
-        <h4 style="margin:14px 0 6px 0;color:#ffb300;text-align:left;">Recent buttons</h4>
-        <div id="orcRecent" style="font-size:12px;text-align:left;"></div>
       </div>
     </div>
 
@@ -1658,7 +1568,6 @@
         if (tabId === 'removeChestsTab' && window.RemoveChests) window.RemoveChests.load();
         if (tabId === 'manualChestsTab' && window.ManualChests) window.ManualChests.load();
         if (tabId === 'transfersTab' && window.MemberTransfers) window.MemberTransfers.load();
-        if (tabId === 'orchestratorTab' && window.Orchestrator) window.Orchestrator.load();
         if (tabId === 'emailSettingsTab' && window.EmailSettings) window.EmailSettings.load();
         if (tabId === 'linkFormerTab' && window.LinkFormer) window.LinkFormer.load();
         if (tabId === 'exemptTab') loadExemptMembers();
@@ -2440,7 +2349,7 @@
         const js = data.joinedSince || [];
         const joinedNote = js.length ? '<div class="note" style="margin:6px 0 0;">Not listed: joined after the list was read, so not on it yet (nothing to do): ' +
           js.map(x => esc(x.name) + ' (joined ' + esc(x.joinDate) + ')').join(', ') + '</div>' : '';
-        if (!ro.fresh) $('rcxGone').innerHTML = '<span class="note">Shown once the full clan list from the game data comes in (the growth import sends it; Orchestrator → 🛰️ Run game data import now → Growth import).</span>';
+        if (!ro.fresh) $('rcxGone').innerHTML = '<span class="note">Shown once the full clan list from the game data comes in (the growth import sends it; TB Tools → Orchestrator → Game data → Growth import).</span>';
         else if (!data.notOnVoltron.length) $('rcxGone').innerHTML = '<span class="note">✅ Every member is on the game data list of ' + esc(day(ro.at)) + '.</span>' + joinedNote;
         else {
           $('rcxGone').innerHTML = '<div class="note" style="margin:0 0 6px;">Not on the game data list of ' + esc(day(ro.at)) + ', after the matching. The same player under another name there? Click 🔗 (or type the game data name) and the name is matched from now on. Left? Remove them: they go to Former Members with the end date and reason below (their history stays, and <b>Returning member</b> brings it back). Staying on purpose (for example suspended)? Add them to the exemptions instead.</div>' +
@@ -2498,397 +2407,17 @@
       return { load, setAllDates, checkAccess };
     })();
 
-    // 🖥️ Orchestrator (owner only): the chesttracker PC's orchestrator from the website
-    // (getOrchestratorRemote / updateOrchestratorRemote; the PC syncs with orchestratorSync,
-    // the watchdog asks orchestratorWatchdog). Refreshes every 30 s while the tab is open.
+    // 🖥️ Orchestrator: moved to TB Tools (tb-tools.ccc-hq.com/orchestrator.html, 2026-12). The Access
+    // group keeps a link to it for whoever may use it (the Worker answers getOrchestratorRemote only
+    // for the orchestrator owners and the people they gave access there).
     window.Orchestrator = (function () {
-      let data = null, timer = null;
-      const CLAN_FLAGS = [['enabled', 'On'], ['voltron_import', 'Tournament import'], ['voltron_growth', 'Growth import'], ['voltron_calendar', 'Calendar sync']];
-      const $ = (id) => document.getElementById(id);
-      const esc = (t) => { const d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
-      const attr = (t) => esc(t).replace(/"/g, '&quot;');
-      const post = async (body) => {
-        const res = await fetch(window.GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        return res.json();
-      };
-      const status = (msg, ok) => {
-        const el = $('orcStatus');
-        el.style.display = msg ? '' : 'none';
-        el.className = 'status ' + (ok ? 'ok' : 'err');
-        el.textContent = msg || '';
-      };
-      const fmt = (iso) => {
-        if (!iso) return '—';
-        const d = new Date(iso);
-        if (isNaN(d)) return esc(iso);
-        return d.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      };
-      const ago = (iso) => {
-        if (!iso) return 'never';
-        const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-        return min < 1 ? 'just now' : min < 60 ? min + ' min ago' : min < 2880 ? Math.round(min / 60) + ' h ago' : Math.round(min / 1440) + ' days ago';
-      };
-      const fresh = (iso, minutes) => iso && (Date.now() - new Date(iso).getTime()) < minutes * 60000;
-      async function load(quiet) {
-        if (!quiet) status('');
-        try {
-          const r = await post({ action: 'getOrchestratorRemote' });
-          if (!r || !r.success) throw new Error((r && (r.message || r.error)) || 'Could not load the orchestrator');
-          data = r;
-          render();
-        } catch (e) { if (!quiet) status(e.message, false); }
-        if (!timer) timer = setInterval(() => {
-          const tab = $('orchestratorTab');
-          if (!tab || !tab.classList.contains('active') || document.hidden) return;
-          load(true);
-        }, 30000);
-      }
-      async function send(body, okMsg) {
-        status('');
-        try {
-          let email = '';
-          try { email = localStorage.getItem('ccc_portal_google_email') || ''; } catch (e) {}
-          const r = await post({ action: 'updateOrchestratorRemote', userEmail: email, ...body });
-          if (!r || !r.success) throw new Error((r && (r.message || r.error)) || 'The change failed');
-          data = r;
-          render();
-          status(okMsg || r.message, true);
-        } catch (e) { status(e.message, false); }
-      }
-      function command(kind) {
-        if (kind === 'stop' && !confirm('Stop the orchestrator? It stops within about a minute, also in the middle of a clan, and stays stopped until you press Start.')) return;
-        const body = { command: kind };
-        if (kind === 'runnow') body.clan = $('orcRunNowClan').value || '*';
-        if (kind === 'voltron') {
-          body.command = $('orcVoltronKind').value; body.clan = $('orcVoltronClan').value || '*';
-          if (body.command === 'voltron-journal') body.event = ($('orcVoltronEventSel').style.display !== 'none' ? $('orcVoltronEventSel').value : $('orcVoltronEvent').value).trim();
-        }
-        if (kind === 'resources') {
-          body.command = 'resources-history'; body.clan = $('orcResourcesClan').value;
-          if (!body.clan) { status('Choose the clan whose resource history to re-import.', false); return; }
-          if (!confirm('Re-import the whole resource history of ' + body.clan + '?\n\nThe PC opens the game and scrolls every resource to the end of its Clan Capital history list. That takes a while. ' +
-            'Every day it reads (yesterday and older, with an exact date) replaces what is stored for that day. Today is never recorded.')) return;
-        }
-        if (kind === 'resources-yesterday') {
-          body.clan = $('orcResourcesClan').value;
-          if (!body.clan) { status('Choose the clan whose resources of yesterday to read again.', false); return; }
-          if (!confirm('Read yesterday\'s resources of ' + body.clan + ' again?\n\nThe PC opens the game and reads only YESTERDAY of every resource, as the nightly run does. ' +
-            'What it reads replaces what is stored for that day.')) return;
-        }
-        send(body);
-      }
-      // A switch / interval: back to "no website setting" when it equals orchestrator.json
-      function setValue(scope, name, field, value, fileValue) {
-        send({ set: { scope: scope, name: name, field: field, value: value === fileValue ? null : value } });
-      }
-      function reset(scope, name, field) { send({ set: { scope: scope, name: name, field: field, value: null } }, 'Back to the orchestrator.json value.'); }
-      function resetAll() {
-        if (confirm('Put every clan and Stay Alive account setting made here back to orchestrator.json? (Who gets the e-mails stays: change that on the 📧 E-mails tab.) After changing orchestrator.json, restart the orchestrator so it reads the file again.'))
-          send({ resetAll: true });
-      }
-
-      function stateBox() {
-        const st = data.status, desired = (data.desired && data.desired.state) || 'running';
-        const contact = fresh(data.statusAt, 3);
-        let state = st ? st.state : 'unknown';
-        if (st && state !== 'stopped' && !contact) state = 'no contact';
-        const color = { running: '#66bb6a', sleeping: '#66bb6a', paused: '#ffb300', stopped: '#ef5350', 'no contact': '#ef5350', unknown: '#999' }[state] || '#999';
-        const label = { running: '🟢 Running', sleeping: '🟢 Sleeping until the next run', paused: '⏸️ Paused', stopped: '⏹️ Stopped', 'no contact': '⚠️ No contact', unknown: '❔ Never heard from the PC' }[state] || state;
-        const lines = [];
-        lines.push('<div style="font-size:16px;font-weight:600;color:' + color + ';margin-bottom:6px;">' + label + '</div>');
-        if (st && state === 'running' && st.clan) lines.push('Now: <b>' + esc(st.clan) + '</b>' + (st.info ? ' — ' + esc(st.info) : ''));
-        if (st && state === 'sleeping' && st.nextCycle) lines.push('Next cycle: <b>' + esc(st.nextCycle) + '</b> (PC time)');
-        if (state === 'no contact') lines.push('The orchestrator last reported <b>' + ago(data.statusAt) + '</b>' + (st && st.state ? ' (it was ' + esc(st.state) + ')' : '') + '. Stopped, crashed, or the PC is off or offline.');
-        lines.push('<span class="note">Orchestrator last sync: ' + ago(data.statusAt) + (st && st.host ? ' · PC ' + esc(st.host) : '') + (st && st.startedAt && state !== 'stopped' ? ' · running since ' + fmt(st.startedAt) : '') + '</span>');
-        lines.push('<span class="note">Watchdog last check: ' + ago(data.watchdogAt) + (data.watchdog ? ' (saw it ' + (data.watchdog.running ? 'running' : 'not running') + ')' : '') +
-          (fresh(data.watchdogAt, 20) ? '' : ' — <b style="color:#ef5350;">the watchdog hasn\'t checked in for a while: Start can\'t work until it does (PC off, asleep or offline?)</b>') + '</span>');
-        lines.push('<span class="note">Wanted: <b>' + (desired === 'stopped' ? 'stopped' : 'running') + '</b>' + (data.desired && data.desired.by ? ' (' + esc(data.desired.by) + ', ' + ago(data.desired.at) + ')' : '') + '</span>');
-        if (data.pending && data.pending.length) lines.push('<span class="note">Waiting for the PC: ' + data.pending.map(p => esc(p.type + (p.clan && p.clan !== '*' ? ' ' + p.clan : ''))).join(', ') + '</span>');
-        $('orcState').innerHTML = lines[0] + lines.slice(1).join('<br>');
-      }
-      function render() {
-        if (!data) return;
-        stateBox();
-        const st = data.status || { clans: [], vacation: [] };
-        const sets = data.settings || {};
-        const sel = $('orcRunNowClan'), keep = sel.value;
-        sel.innerHTML = '<option value="*">All enabled clans</option>' + (st.clans || []).map(c => '<option value="' + attr(c.name) + '">' + esc(c.name) + '</option>').join('');
-        sel.value = [...sel.options].some(o => o.value === keep) ? keep : '*';
-        const vsel = $('orcVoltronClan'), vkeep = vsel.value;
-        vsel.innerHTML = '<option value="*">Every clan (where on)</option>' + (st.clans || []).map(c => '<option value="' + attr(c.name) + '">' + esc(c.name) + '</option>').join('');
-        vsel.value = [...vsel.options].some(o => o.value === vkeep) ? vkeep : '*';
-        voltronUi();
-        // Re-import resource history: only clans with a resource tracking setup on the PC
-        const rsel = $('orcResourcesClan'), rkeep = rsel.value;
-        const rclans = (st.clans || []).filter(c => c.resourcesOn);
-        rsel.innerHTML = '<option value="">Choose a clan…</option>' + rclans.map(c => '<option value="' + attr(c.name) + '">' + esc(c.name) + (c.resourcesQueued ? (c.resourcesQueuedWhat === 'yesterday' ? ' (⏳ yesterday waiting)' : ' (⏳ waiting)') : '') + '</option>').join('');
-        rsel.value = [...rsel.options].some(o => o.value === rkeep) ? rkeep : '';
-        $('orcResourcesInfo').innerHTML = (st.clans || []).length && !rclans.length
-          ? 'No clan has resource tracking set up on the PC (or the PC runs an older chesttracker that doesn\'t report it yet).' : '';
-        const cell = 'padding:6px 8px;border-top:1px solid #444;';
-        const resetBtn = (scope, name, field) => ' <button title="Back to the orchestrator.json value" data-orc-reset="' + scope + '|' + attr(name) + '|' + field + '" style="background:none;border:none;color:#ffb300;cursor:pointer;padding:0 2px;">↺</button>';
-        // Last game data runs (UTC dates) and what is waiting to run now
-        const voltronLine = (c) => {
-          const d = c.voltronDone || {}, q = c.voltronQueued || [];
-          const parts = [['import', 'tourn.', c.voltron_import], ['growth', 'growth', c.voltron_growth], ['calendar', 'calendar', c.voltron_calendar], ['journal', 'in-game', c.journalOn]]
-            .filter(([, , on]) => on).map(([k, label]) => label + ' ' + (q.includes(k) ? '⏳ waiting' : (d[k] ? esc(String(d[k]).slice(5)) : '—')));
-          return (parts.length ? '<div class="note" style="margin:2px 0 0;font-weight:normal;">Game data: ' + parts.join(' · ') + '</div>' : '')
-            + (c.resourcesQueued ? '<div class="note" style="margin:2px 0 0;font-weight:normal;">' + (c.resourcesQueuedWhat === 'yesterday' ? 'Resources of yesterday' : 'Resource history re-import') + ' ⏳ waiting</div>' : '');
-        };
-        $('orcClans').innerHTML = (st.clans || []).length ? st.clans.map(c => {
-          const over = (sets.clans || {})[c.name] || {};
-          const file = c.file || {};
-          const flag = (f, title) => {
-            const has = f in over, value = has ? !!over[f] : !!file[f];
-            const off = f === 'voltron_import' && !(c.voltronReady || {}).import || f === 'voltron_calendar' && !(c.voltronReady || {}).calendar;
-            return '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="checkbox" title="' + attr(title + (off ? ' (not set up in orchestrator.json)' : '')) + '" data-orc-flag="' + f + '" data-name="' + attr(c.name) + '"' + (value ? ' checked' : '') + (off && !value ? ' disabled' : '') + '>' +
-              (has ? (c[f] === value ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('clan', c.name, f) : '') + '</td>';
-          };
-          const ivHas = 'interval_hours' in over;
-          const iv = ivHas ? over.interval_hours : (file.interval_hours > 0 ? file.interval_hours : (st.intervalHours || ''));
-          return '<tr>' +
-            '<td style="' + cell + 'font-weight:600;">' + esc(c.name) + voltronLine(c) + '</td>' +
-            flag('enabled', 'On') +
-            '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="number" min="0.25" max="48" step="0.25" value="' + attr(iv) + '" data-orc-iv data-name="' + attr(c.name) + '" data-file="' + attr(file.interval_hours || 0) + '" style="width:70px;padding:4px 6px;font-size:12px;">' +
-              (ivHas ? (Number(c.interval_hours) === Number(over.interval_hours) ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('clan', c.name, 'interval_hours') : '') + '</td>' +
-            flag('voltron_import', 'Tournament import') + flag('voltron_growth', 'Growth import') + flag('voltron_calendar', 'Calendar sync') +
-            '<td style="' + cell + 'white-space:nowrap;">' + fmt(c.lastRun) + '</td>' +
-            '<td style="' + cell + 'white-space:nowrap;">' + (c.enabled ? fmt(c.nextRun) : '<span class="note">off</span>') + '</td>' +
-          '</tr>';
-        }).join('') : '<tr><td colspan="8" style="' + cell + 'color:#999;">The clans show up once the orchestrator has synced with the website.</td></tr>';
-        // Who gets a Stay Alive account's e-mails: its own address(es), empty = the main address
-        // (📧 E-mails tab). An orchestrator that doesn't send emailTo yet can't use it.
-        const mailCell = (v, over) => {
-          const known = v.emailTo !== undefined, has = 'email_to' in over;
-          const shown = has ? over.email_to : (known ? (v.file || {}).email_to || '' : '');
-          const main = String(st.emailTo || '').split(/[,;]/).map(s => s.trim()).filter(Boolean).join(', ');
-          return '<td style="' + cell + 'white-space:nowrap;"><input type="text" data-orc-vac-mail data-name="' + attr(v.name) + '" value="' + attr(shown) + '"' +
-              ' placeholder="' + attr(main ? 'main: ' + main : 'main address') + '"' +
-              (known ? ' title="Who gets this account\'s e-mails (several: separate with commas). Empty: the main address."'
-                     : ' disabled title="Update the chesttracker on the PC to set this here"') +
-              ' style="width:220px;padding:4px 6px;font-size:12px;">' +
-            (has ? ((v.emailTo || '') === over.email_to ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('vacation', v.name, 'email_to') : '') + '</td>';
-        };
-        // What a login does: open the gifts / check the Peace Shield (on unless switched off).
-        // An orchestrator that doesn't send these yet can't use them.
-        const vacFlag = (v, over, field, key) => {
-          const known = v[key] !== undefined, has = field in over;
-          const fileValue = (v.file || {})[field] === undefined ? true : !!(v.file || {})[field];
-          const value = has ? !!over[field] : fileValue;
-          return '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="checkbox" data-orc-vac-flag data-field="' + field + '" data-name="' + attr(v.name) + '"' +
-              (value ? ' checked' : '') + (known ? '' : ' disabled title="Update the chesttracker on the PC to set this here"') + '>' +
-            (has ? (v[key] === value ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('vacation', v.name, field) : '') + '</td>';
-        };
-        $('orcVacation').innerHTML = (st.vacation || []).length ? st.vacation.map(v => {
-          const over = (sets.vacation || {})[v.name] || {};
-          const has = 'enabled' in over, value = has ? !!over.enabled : !!(v.file || {}).enabled;
-          return '<tr><td style="' + cell + 'font-weight:600;">' + esc(v.name) + '</td>' +
-            '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="checkbox" data-orc-vac data-name="' + attr(v.name) + '"' + (value ? ' checked' : '') + '>' +
-              (has ? (v.enabled === value ? '' : ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>') + resetBtn('vacation', v.name, 'enabled') : '') + '</td>' +
-            vacFlag(v, over, 'open_gifts', 'openGifts') + vacFlag(v, over, 'check_shield', 'checkShield') +
-            mailCell(v, over) +
-            '<td style="' + cell + 'white-space:nowrap;">' + fmt(v.lastLogin) + '</td>' +
-            '<td style="' + cell + 'white-space:nowrap;">' + (v.enabled ? fmt(v.nextLogin) : '<span class="note">off</span>') + '</td></tr>';
-        }).join('') : '<tr><td colspan="7" style="' + cell + 'color:#999;">No Stay Alive accounts in orchestrator.json (vacation_accounts)' + (data.status ? '' : ' (or no sync yet)') + '.</td></tr>';
-        $('orcRecent').innerHTML = (data.recent || []).length ? data.recent.map(x =>
-          '<div style="padding:3px 0;border-top:1px solid #333;">' + fmt(x.createdAt) + ' · <b>' + esc(x.type) + (x.clan && x.clan !== '*' ? ' ' + esc(x.clan) : x.type === 'runnow' || /^voltron-/.test(x.type) ? ' (all)' : '') + (x.event ? ' "' + esc(x.event) + '"' : '') + '</b> · ' +
-            (x.doneAt ? esc(x.result || 'done') + ' (' + fmt(x.doneAt) + ')' : '<span style="color:#ffb300;">waiting for the PC</span>') + '</div>').join('') : '<span class="note">None yet. (Start isn\'t listed: it goes through the watchdog.)</span>';
-
-        // Resource tracking: a card per clan with its setup on the PC; on/off and the resources
-        // as toggle chips (website settings on top of the PC's resource_tracking_config.json)
-        const rAll = (st.clans || []).filter(c => c.resources && c.resources.on);
-        const rMissing = (st.clans || []).filter(c => !(c.resources && c.resources.on));
-        const rView = rAll.map(c => {
-          const r = c.resources, over = (sets.clans || {})[c.name] || {}, file = r.file || {};
-          const onHas = 'resources_enabled' in over, typesHas = Array.isArray(over.resource_types);
-          const on = onHas ? !!over.resources_enabled : !!file.enabled;
-          const types = typesHas ? over.resource_types : (file.types || []);
-          const known = [...(r.known || [])];
-          for (const t of [...(file.types || []), ...(r.types || []), ...types]) if (!known.includes(t)) known.push(t);
-          const waiting = (onHas && !!r.enabled !== on) || (typesHas && JSON.stringify(r.types || []) !== JSON.stringify(types));
-          return { c, r, on, onHas, typesHas, types, chosen: new Set(types), known, waiting };
-        });
-        const dayDiff = (iso) => {
-          if (!iso) return null;
-          const d = new Date(iso + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
-          return Math.round((t - d) / 86400000);
-        };
-        const lastRunText = (iso) => {
-          const n = dayDiff(iso);
-          if (n === null) return 'never run';
-          const when = n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 7 ? n + ' days ago'
-            : new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: n > 300 ? 'numeric' : undefined });
-          return 'last run <b>' + esc(when) + '</b>';
-        };
-        const tracking = rView.filter(v => v.on).length;
-        $('orcResourcesSum').textContent = rAll.length ? tracking + ' of ' + rAll.length + ' clan' + (rAll.length === 1 ? '' : 's') + ' tracking' : '';
-        const openKey = 'orcResOpen';
-        let openSet; try { openSet = new Set(JSON.parse(sessionStorage.getItem(openKey) || '[]')); } catch (e) { openSet = new Set(); }
-        $('orcResources').innerHTML = (rView.length ? '<div class="rt-list">' + rView.map(v => {
-          const { c, r, on } = v, n = dayDiff(r.lastRun), stale = on && (n === null || n > 2);
-          const showChips = on || openSet.has(c.name);
-          const badge = v.waiting ? '<span class="rt-badge wait" title="Saved here; the PC applies it at its next sync (about a minute)">⏳ Waiting for the PC</span>'
-            : on ? '<span class="rt-badge on">Tracking</span>' : '<span class="rt-badge off">Off</span>';
-          return '<div class="rt-card' + (on ? ' on' : '') + '">' +
-            '<div class="rt-row">' +
-              '<button type="button" class="rt-switch" role="switch" aria-checked="' + on + '" aria-label="Track resources for ' + attr(c.name) + '" title="Track resources every night" data-rt-on="' + attr(c.name) + '"></button>' +
-              '<span class="rt-name">' + esc(c.name) + '</span>' + badge +
-              '<span class="rt-meta"><b>' + v.chosen.size + '</b> of ' + v.known.length + ' resources</span>' +
-              '<span class="rt-meta' + (stale ? ' stale' : '') + '"' + (stale ? ' title="Tracking is on but it hasn\'t run in the last two days"' : '') + '>' + (stale ? '⚠ ' : '') + lastRunText(r.lastRun) + '</span>' +
-              '<span class="rt-actions">' +
-                (!on ? '<button type="button" class="rt-btn link" data-rt-open="' + attr(c.name) + '">' + (showChips ? 'Hide resources ▴' : 'Choose resources ▾') + '</button>' : '') +
-                (showChips ? '<button type="button" class="rt-btn" data-rt-all="' + attr(c.name) + '" title="Track every resource">Select all</button>' : '') +
-                (v.onHas || v.typesHas ? '<button type="button" class="rt-btn" data-rt-reset="' + attr(c.name) + '" title="Back to the clan\'s own settings on the PC">↺ PC settings</button>' : '') +
-              '</span>' +
-            '</div>' +
-            (showChips ? '<div class="rt-chips' + (on ? '' : ' dim') + '">' + v.known.map(t => {
-                const sel = v.chosen.has(t);
-                return '<button type="button" class="rt-chip" aria-pressed="' + sel + '" data-rt-type="' + attr(c.name) + '" data-value="' + attr(t) + '" title="' + attr(t) + '"><span class="tick">✓</span>' + esc(t) + '</button>';
-              }).join('') + '</div>' + (on ? '' : '<div class="rt-offnote">Tracking is off — the choice is kept for when you switch it on.</div>') : '') +
-          '</div>';
-        }).join('') + '</div>' : '') +
-        (rMissing.length ? '<div class="rt-missing">Not set up on the PC: <b>' + rMissing.map(c => esc(c.name)).join('</b>, <b>') + '</b>.<br>' +
-          'Resource tracking needs the screen positions and clicks recorded once in the chesttracker app (Tools → Resource Tracking…); the clan shows up here after that.</div>'
-          : '') ||
-        '<span class="note">' + ((st.clans || []).length ? 'The PC runs an older chesttracker that doesn\'t report resource tracking yet.' : 'Shown once the orchestrator has synced with the website.') + '</span>';
-        const rFind = (name) => rView.find(v => v.c.name === name);
-        const saveTypes = (name, list) => {
-          const v = rFind(name), fileTypes = ((v && v.r.file) || {}).types || [];
-          if (!list.length) { status('Keep at least one resource, or switch tracking off.', false); return; }
-          send({ set: { scope: 'clan', name: name, field: 'resource_types', value: JSON.stringify(list) === JSON.stringify(fileTypes) ? null : list } });
-        };
-        document.querySelectorAll('#orcResources [data-rt-on]').forEach(b => b.addEventListener('click', () => {
-          const name = b.getAttribute('data-rt-on'), v = rFind(name);
-          setValue('clan', name, 'resources_enabled', !v.on, !!(v.r.file || {}).enabled);
-        }));
-        document.querySelectorAll('#orcResources [data-rt-type]').forEach(b => b.addEventListener('click', () => {
-          const name = b.getAttribute('data-rt-type'), v = rFind(name), t = b.getAttribute('data-value');
-          const next = new Set(v.chosen); if (next.has(t)) next.delete(t); else next.add(t);
-          saveTypes(name, v.known.filter(x => next.has(x)));
-        }));
-        document.querySelectorAll('#orcResources [data-rt-all]').forEach(b => b.addEventListener('click', () => {
-          const v = rFind(b.getAttribute('data-rt-all')); saveTypes(v.c.name, [...v.known]);
-        }));
-        document.querySelectorAll('#orcResources [data-rt-reset]').forEach(b => b.addEventListener('click', () => {
-          const v = rFind(b.getAttribute('data-rt-reset'));
-          const body = (field) => ({ set: { scope: 'clan', name: v.c.name, field: field, value: null } });
-          if (v.onHas && v.typesHas) send(body('resources_enabled')).then(() => send(body('resource_types'), 'Back to the clan\'s settings on the PC.'));
-          else send(body(v.onHas ? 'resources_enabled' : 'resource_types'), 'Back to the clan\'s settings on the PC.');
-        }));
-        document.querySelectorAll('#orcResources [data-rt-open]').forEach(b => b.addEventListener('click', () => {
-          const name = b.getAttribute('data-rt-open');
-          if (openSet.has(name)) openSet.delete(name); else openSet.add(name);
-          try { sessionStorage.setItem(openKey, JSON.stringify([...openSet])); } catch (e) {}
-          render();
-        }));
-        const fileOf = (name) => ((st.clans || []).find(c => c.name === name) || {}).file || {};
-        // Tower registrations: the chat channel and the event type per clan (event types sent by the PC)
-        const waiting = ' <span title="Waiting for the PC to apply it" style="font-size:11px;">⏳</span>';
-        $('orcTowers').innerHTML = (st.clans || []).length ? st.clans.map(c => {
-          const over = (sets.clans || {})[c.name] || {}, file = c.file || {};
-          const val = (f) => f in over ? String(over[f] || '') : String(file[f] || '');
-          const ch = val('tower_channel'), et = val('tower_event_type');
-          const mark = (f, v) => f in over ? (String(c[f] || '') === v ? '' : waiting) + resetBtn('clan', c.name, f) : '';
-          const types = (c.eventTypes || []).map(t => t.name);
-          const known = c.eventTypes !== undefined;
-          const opts = ['<option value="">' + (types.length ? 'Choose…' : (known ? 'No event types read yet' : 'Update the PC\'s chesttracker')) + '</option>']
-            .concat((et && !types.includes(et) ? [et] : []).concat(types).map(n => '<option value="' + attr(n) + '"' + (n === et ? ' selected' : '') + '>' + esc(n) + '</option>'));
-          const last = c.towersLast || null;
-          return '<tr><td style="' + cell + 'font-weight:600;">' + esc(c.name) + '</td>' +
-            '<td style="' + cell + 'white-space:nowrap;"><input type="text" placeholder="e.g. cCc Tower K1059" value="' + attr(ch) + '" data-orc-tower="tower_channel" data-name="' + attr(c.name) + '" style="width:200px;padding:4px 6px;font-size:12px;"' + (known ? '' : ' disabled') + '>' + mark('tower_channel', ch) + '</td>' +
-            '<td style="' + cell + 'white-space:nowrap;"><select data-orc-tower="tower_event_type" data-name="' + attr(c.name) + '" style="width:auto;min-width:160px;margin:0;padding:4px 6px;font-size:12px;"' + (known ? '' : ' disabled') + '>' + opts.join('') + '</select>' + mark('tower_event_type', et) + '</td>' +
-            (() => { const has = 'tower_markers' in over, v = has ? !!over.tower_markers : !!file.tower_markers;
-              return '<td style="' + cell + 'text-align:center;white-space:nowrap;"><input type="checkbox" data-orc-tower-markers data-name="' + attr(c.name) + '"' + (v ? ' checked' : '') + (c.tower_markers === undefined ? ' disabled title="Update the PC\'s chesttracker"' : '') + '>' +
-                (has ? (!!c.tower_markers === v ? '' : waiting) + resetBtn('clan', c.name, 'tower_markers') : '') + '</td>'; })() +
-            '<td style="' + cell + 'white-space:nowrap;">' + (last ? fmt(last.at) + ' <span class="note">' + esc(last.text || '') + '</span>' : (ch && et ? '<span class="note">—</span>' : '<span class="note">off</span>')) + '</td>' +
-            (() => { const q = c.towersQueued || [], on = !!(c.tower_channel && c.tower_event_type), old = c.towersQueued === undefined;
-              const b = (what, label, title) => '<button class="btn btn-secondary" style="margin:0 2px;padding:3px 8px;font-size:12px;" data-orc-tower-now="' + what + '" data-name="' + attr(c.name) + '" title="' + attr(title) + '"' + (on && !old ? '' : ' disabled') + '>' + label + (q.includes(what) ? ' ⏳' : '') + '</button>';
-              return '<td style="' + cell + 'white-space:nowrap;">' + b('start', '📌 START', 'Post the START marker in the tower channel now (for the towers event starting at today\'s reset, or the one running now)') +
-                b('read', '🔄 Read', 'Read the tower channel now and save the registrations (a CHECK marker first when Markers is on)') +
-                b('test', '🧪 Test', 'A test read: the PC reads the tower channel (the running towers event, else the last 24 hours) and e-mails what it read. Nothing is saved, no marker is posted.') +
-                b('rematch', '🔤 Names', 'Apply the OCR corrections to the names read so far (every way each name was read), without opening the game: the members that now match get their 1. For the running towers event or the one that ended in the last two days; the result is e-mailed.') + '</td></tr>'; })();
-        }).join('') : '<tr><td colspan="6" style="' + cell + 'color:#999;">No clans yet.</td></tr>';
-        document.querySelectorAll('#orcTowers [data-orc-tower-now]').forEach(b => b.addEventListener('click', () => {
-          const name = b.getAttribute('data-name'), what = b.getAttribute('data-orc-tower-now');
-          if (what === 'start' && !confirm('Post the START marker in ' + name + '\'s tower channel now?\n\nThe PC opens the game and types it in the channel (for the towers event starting at today\'s reset, or the one running now).')) return;
-          send({ command: 'towers-' + what, clan: name });
-        }));
-        document.querySelectorAll('#orcTowers [data-orc-tower-markers]').forEach(cb => cb.addEventListener('change', () => {
-          const name = cb.getAttribute('data-name');
-          setValue('clan', name, 'tower_markers', cb.checked, !!fileOf(name).tower_markers);
-        }));
-        document.querySelectorAll('#orcTowers [data-orc-tower]').forEach(inp => inp.addEventListener('change', () => {
-          const name = inp.getAttribute('data-name'), f = inp.getAttribute('data-orc-tower');
-          const value = inp.value.trim().replace(/\s+/g, ' '), file = String(fileOf(name)[f] || '');
-          send({ set: { scope: 'clan', name: name, field: f, value: !value || value === file ? null : value } });
-        }));
-        document.querySelectorAll('#orcClans [data-orc-flag]').forEach(cb => cb.addEventListener('change', () => {
-          const name = cb.getAttribute('data-name'), f = cb.getAttribute('data-orc-flag');
-          if (f === 'enabled' && !cb.checked && !confirm('Switch off ' + name + '? The orchestrator skips it until you switch it on again.')) { cb.checked = true; return; }
-          setValue('clan', name, f, cb.checked, !!fileOf(name)[f]);
-        }));
-        document.querySelectorAll('#orcClans [data-orc-iv]').forEach(inp => inp.addEventListener('change', () => {
-          const name = inp.getAttribute('data-name'), n = Number(inp.value);
-          if (!(n >= 0.25 && n <= 48)) { status('An interval is between 0.25 and 48 hours.', false); return; }
-          setValue('clan', name, 'interval_hours', n, Number(fileOf(name).interval_hours) > 0 ? Number(fileOf(name).interval_hours) : null);
-        }));
-        document.querySelectorAll('#orcVacation [data-orc-vac]').forEach(cb => cb.addEventListener('change', () => {
-          const name = cb.getAttribute('data-name');
-          const v = (st.vacation || []).find(x => x.name === name) || {};
-          setValue('vacation', name, 'enabled', cb.checked, !!(v.file || {}).enabled);
-        }));
-        document.querySelectorAll('#orcVacation [data-orc-vac-flag]').forEach(cb => cb.addEventListener('change', () => {
-          const name = cb.getAttribute('data-name'), field = cb.getAttribute('data-field');
-          const v = (st.vacation || []).find(x => x.name === name) || {};
-          const file = (v.file || {})[field];
-          setValue('vacation', name, field, cb.checked, file === undefined ? true : !!file);
-        }));
-        document.querySelectorAll('#orcVacation [data-orc-vac-mail]').forEach(inp => inp.addEventListener('change', () => {
-          const name = inp.getAttribute('data-name');
-          const v = (st.vacation || []).find(x => x.name === name) || {};
-          const value = inp.value.trim(), file = String((v.file || {}).email_to || '');
-          // empty or the same as orchestrator.json: nothing set here
-          send({ set: { scope: 'vacation', name: name, field: 'email_to', value: !value || value === file ? null : value } },
-               value ? 'Saved. ' + name + '\'s e-mails go there from the PC\'s next sync.' : 'Back to the main address (or orchestrator.json\'s).');
-        }));
-        document.querySelectorAll('#orchestratorTab [data-orc-reset]').forEach(b => b.addEventListener('click', () => {
-          const [scope, name, field] = b.getAttribute('data-orc-reset').split('|');
-          reset(scope, name, field);
-        }));
-      }
-      // In-game tournaments: the clan's events the journal import can read (sent by the PC), and its last run
-      function voltronUi() {
-        const journal = $('orcVoltronKind').value === 'voltron-journal';
-        const clanName = $('orcVoltronClan').value;
-        const c = ((data && data.status && data.status.clans) || []).find(x => x.name === clanName);
-        const events = c && Array.isArray(c.journalEvents) ? c.journalEvents : null;
-        const sel = $('orcVoltronEventSel'), keep = sel.value;
-        const listed = journal && clanName !== '*' && events && events.length;
-        sel.style.display = listed ? '' : 'none';
-        $('orcVoltronEvent').style.display = journal && clanName !== '*' && !listed && !(events && !events.length) ? '' : 'none';
-        if (listed) {
-          sel.innerHTML = '<option value="">Events not imported yet</option>' + events.map(e => '<option value="' + attr(e.name) + '">' +
-            esc(e.name) + (e.end ? ' (ended ' + esc(e.end.slice(5)) + ')' : '') + (e.imported ? ' — ✔ imported: import again' : ' — not imported yet') + '</option>').join('');
-          sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
-        }
-        const lines = [];
-        if (journal) {
-          if (clanName === '*') lines.push('Every clan where the in-game import is set up: only the events not imported yet. Pick a clan to choose an event to import again.');
-          else if (events && !events.length) lines.push('No in-game tournament event of ' + esc(clanName) + ' ended in the last days, or its in-game import is not set up.');
-          else if (!events) lines.push('The PC sends the list of events after its next update; until then type the event\'s name as on the Events page (empty: only the events not imported yet).');
-          else if (!sel.value) lines.push('Only the events not imported yet: nothing happens when they were all imported already. Pick an event to import it again.');
-          const last = c && c.journalLast;
-          if (last) lines.push('Last in-game run for ' + esc(clanName) + ': ' + fmt(last.at) + ' — ' + esc(last.text));
-        }
-        $('orcJournalInfo').innerHTML = lines.join('<br>');
-      }
-      // Show the tab only to the owner: the Worker answers getOrchestratorRemote only for her.
       function checkAccess() {
-        const btn = $('orchestratorTabBtn');
+        const btn = document.getElementById('orchestratorTabBtn');
         if (!btn) return;
-        post({ action: 'getOrchestratorRemote' }).then(r => { if (r && r.success) btn.style.display = ''; }).catch(() => {});
+        fetch(window.GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'getOrchestratorRemote' }) })
+          .then(r => r.json()).then(r => { if (r && r.success) btn.style.display = ''; }).catch(() => {});
       }
-      return { load, command, checkAccess, voltronUi, resetAll };
+      return { checkAccess };
     })();
 
     // 🏷️ Chest Point Values: the points per chest (old "Chests 2.0" tab), changed on the
