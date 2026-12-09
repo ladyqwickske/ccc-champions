@@ -647,6 +647,7 @@
         <!-- 🖥️ Orchestrator: moved to TB Tools (2026-12); shown to whoever may use it there -->
         <a class="tab" data-group="access" hidden id="orchestratorTabBtn" style="display:none;text-decoration:none;" href="https://tb-tools.ccc-hq.com/orchestrator.html" target="_blank" rel="noopener" title="The orchestrator's remote control is on TB Tools now">🖥️ Orchestrator ↗</a>
         <button class="tab" data-group="access" hidden data-tab="emailSettingsTab" id="emailSettingsTabBtn" style="display:none" onclick="AdminTab.switchTab('emailSettingsTab', event)">📧 E-mails</button>
+        <button class="tab" data-group="access" hidden data-tab="telegramSettingsTab" id="telegramSettingsTabBtn" style="display:none" onclick="AdminTab.switchTab('telegramSettingsTab', event)">📨 Telegram</button>
     </div>
       <div id="manualChestsTab" class="tab-content">
         <h3 style="margin:0 0 6px 0;">Manual Chests</h3>
@@ -949,6 +950,26 @@
         <div id="superiorEmailsList" style="border:1px solid #444; border-radius:8px; padding:10px; background:#232526; text-align:left;"></div>
         <button class="btn btn-secondary" style="margin-top:8px;" onclick="AdminTab.addSuperiorEmail()">➕ Add e-mail</button>
       </div>
+      <div id="telegramSettingsTab" class="tab-content">
+        <h3 style="margin:0 0 6px 0;">Telegram</h3>
+        <div class="note" style="margin:2px 0 4px;text-align:left;">The messages this database sends on Telegram, next to its e-mails. Chats: <code>@channelname</code> or its number (<code>-1001234567890</code>); several: separate with commas. The bot must be an admin of a channel, or a member of a group. Only the owners can see this tab.</div>
+        <div id="tgBotNote" class="note" style="margin:2px 0 4px;text-align:left;"></div>
+        <h4 style="margin:14px 0 4px 0;color:#ffb300;text-align:left;">🛡️ Admin channel</h4>
+        <div class="note" style="margin:2px 0 4px;text-align:left;">Where the admins read: reports for the owners, errors, new period started by the database.</div>
+        <input type="text" id="tgAdmin" style="width:100%;" placeholder="@adminchannel or -1001234567890">
+        <div id="tgAdminNote" class="note" style="margin:2px 0 4px;text-align:left;"></div>
+        <button class="btn" style="margin:4px 0 0;" onclick="TelegramSettings.saveChat('admin')">💾 Save</button> <button class="btn btn-secondary" style="margin:4px 0 0;" onclick="TelegramSettings.saveChat('admin', true)" title="Back to the default">↺ Default</button>
+        <h4 style="margin:14px 0 4px 0;color:#ffb300;text-align:left;">👥 Clan channel</h4>
+        <div class="note" style="margin:2px 0 4px;text-align:left;">Where the clan reads. Empty: the admin channel is used instead.</div>
+        <input type="text" id="tgClan" style="width:100%;" placeholder="@clanchannel or -1001234567890">
+        <div id="tgClanNote" class="note" style="margin:2px 0 4px;text-align:left;"></div>
+        <button class="btn" style="margin:4px 0 0;" onclick="TelegramSettings.saveChat('clan')">💾 Save</button> <button class="btn btn-secondary" style="margin:4px 0 0;" onclick="TelegramSettings.saveChat('clan', true)" title="Back to the default">↺ Default</button>
+        <h4 style="margin:14px 0 4px 0;color:#ffb300;text-align:left;">📬 What goes where</h4>
+        <div class="note" style="margin:2px 0 4px;text-align:left;">Choosing a different channel saves at once. Growth checks and the chesttracker's own messages (Voltron imports, period resets, errors) are routed per clan on the Orchestrator page of TB Tools; the chesttracker posts the unmatched names of an import itself, so imports are off here.</div>
+        <div id="tgRoutes"></div>
+        <div id="tgStatus" class="status" style="display:none;"></div>
+      </div>
+
       <div id="emailSettingsTab" class="tab-content">
         <h3 style="margin:0 0 6px 0;">E-mails</h3>
         <div class="note" style="margin:2px 0 4px;text-align:left;">Who gets the e-mails about this clan. Separate several addresses with commas. Only the owners can see this tab.</div>
@@ -1292,7 +1313,7 @@
         const btn = document.getElementById('superiorsTabBtn');
         if (!email || !btn) return;
         fetchSuperiors()
-          .then(data => { superiors = data; btn.style.display = ''; const mc = document.getElementById('manualChestsTabBtn'); if (mc) mc.style.display = ''; if (window.VoltronNames) window.VoltronNames.checkAccess(); if (window.RosterCheck) window.RosterCheck.checkAccess(); if (window.Orchestrator) window.Orchestrator.checkAccess(); if (window.EmailSettings) window.EmailSettings.checkAccess(); if (window.PeriodAdmin) window.PeriodAdmin.checkAccess(); })
+          .then(data => { superiors = data; btn.style.display = ''; const mc = document.getElementById('manualChestsTabBtn'); if (mc) mc.style.display = ''; if (window.VoltronNames) window.VoltronNames.checkAccess(); if (window.RosterCheck) window.RosterCheck.checkAccess(); if (window.Orchestrator) window.Orchestrator.checkAccess(); if (window.EmailSettings) window.EmailSettings.checkAccess(); if (window.TelegramSettings) window.TelegramSettings.checkAccess(); if (window.PeriodAdmin) window.PeriodAdmin.checkAccess(); })
           .catch(() => { btn.style.display = 'none'; });
       }
 
@@ -1569,6 +1590,7 @@
         if (tabId === 'manualChestsTab' && window.ManualChests) window.ManualChests.load();
         if (tabId === 'transfersTab' && window.MemberTransfers) window.MemberTransfers.load();
         if (tabId === 'emailSettingsTab' && window.EmailSettings) window.EmailSettings.load();
+        if (tabId === 'telegramSettingsTab' && window.TelegramSettings) window.TelegramSettings.load();
         if (tabId === 'linkFormerTab' && window.LinkFormer) window.LinkFormer.load();
         if (tabId === 'exemptTab') loadExemptMembers();
         if (tabId === 'pointTargetsTab') loadPointTargets(true);
@@ -2545,6 +2567,58 @@
           .then(r => r.json()).then(r => { if (r && r.success) btn.style.display = ''; }).catch(() => {});
       }
       return { checkAccess };
+    })();
+
+    // 📨 Telegram (owners only): the admin and clan channels and where each kind of the Worker's messages
+    // goes (getTelegramSettings / updateTelegramSettings; src/telegram.js).
+    window.TelegramSettings = (function () {
+      const $ = (id) => document.getElementById(id);
+      const post = async (body) => {
+        const res = await fetch(window.GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        return res.json();
+      };
+      const status = (msg, ok) => {
+        const el = $('tgStatus');
+        el.style.display = msg ? '' : 'none';
+        el.className = 'status ' + (ok ? 'ok' : 'err');
+        el.textContent = msg || '';
+      };
+      const ROUTES = [['admin', 'Admin channel'], ['clan', 'Clan channel'], ['both', 'Both'], ['off', 'Nowhere']];
+      const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      const note = (id, c) => { $(id).textContent = c.saved ? 'Set here. ↺ goes back to the Worker setting: ' + (c.configured || 'none') + '.' : (c.value ? 'The Worker setting (nothing saved here yet).' : 'Not set.'); };
+      async function load() {
+        status('');
+        try {
+          const r = await post({ action: 'getTelegramSettings' });
+          if (!r || !r.success) throw new Error((r && (r.message || r.error)) || 'Could not load the Telegram settings');
+          $('tgAdmin').value = r.chats.admin.value; note('tgAdminNote', r.chats.admin);
+          $('tgClan').value = r.chats.clan.value; note('tgClanNote', r.chats.clan);
+          $('tgBotNote').innerHTML = r.botReady ? '' : '<span style="color:#c62828">⚠ No bot token on the Worker yet (secret TELEGRAM_BOT_TOKEN): nothing goes to Telegram.</span>';
+          $('tgRoutes').innerHTML = Object.entries(r.routes).map(([kind, k]) =>
+            '<div style="margin:6px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><span style="min-width:260px;">' + esc(k.label) + '</span>' +
+            '<select data-kind="' + esc(kind) + '" onchange="TelegramSettings.saveRoute(this)">' +
+              ROUTES.map(([v, l]) => '<option value="' + v + '"' + (v === k.value ? ' selected' : '') + '>' + l + (v === k.default ? ' (default)' : '') + '</option>').join('') + '</select>' +
+            (k.saved ? '<button class="btn secondary" onclick="TelegramSettings.resetRoute(\'' + esc(kind) + '\')" title="Back to the default">↺</button>' : '') + '</div>').join('');
+        } catch (e) { status(e.message, false); }
+      }
+      async function update(body, okMsg) {
+        status('');
+        try {
+          const r = await post({ action: 'updateTelegramSettings', ...body });
+          if (!r || !r.success) throw new Error((r && (r.message || r.error)) || 'Saving failed');
+          await load();
+          status(okMsg || r.message || 'Saved.', true);
+        } catch (e) { status(e.message, false); }
+      }
+      const saveChat = (which, reset) => update({ [which]: reset ? null : $(which === 'admin' ? 'tgAdmin' : 'tgClan').value }, reset ? 'Back to the default.' : '');
+      const saveRoute = (sel) => update({ routes: { [sel.dataset.kind]: sel.value } });
+      const resetRoute = (kind) => update({ routes: { [kind]: null } }, 'Back to the default.');
+      function checkAccess() {
+        const btn = $('telegramSettingsTabBtn');
+        if (!btn) return;
+        post({ action: 'getTelegramSettings' }).then(r => { if (r && r.success) btn.style.display = ''; }).catch(() => {});
+      }
+      return { load, saveChat, saveRoute, resetRoute, checkAccess };
     })();
 
     // 🏷️ Chest Point Values: the points per chest (old "Chests 2.0" tab), changed on the
